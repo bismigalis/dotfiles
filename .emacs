@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (package-initialize)
@@ -33,7 +34,10 @@
  ;; If there is more than one, they won't work right.
  '(custom-enabled-themes '(modus-vivendi))
  '(package-selected-packages
-   '(highlight-symbol dumb-jump iedit multiple-cursors shrink-whitespace visual-regexp-steroids visual-regexp magit multi-term transpose-frame zoom-window neotree ace-window which-key))
+   '(ace-window ack activities adaptive-wrap dumb-jump highlight-symbol
+                iedit magit multi-term multiple-cursors neotree
+                shrink-whitespace transpose-frame visual-regexp
+                visual-regexp-steroids which-key zoom-window))
  '(tool-bar-mode nil))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -45,6 +49,7 @@
 
 (use-package emacs
   :bind
+  ("<escape>" . keyboard-escape-quit)
   ("C-f" . isearch-forward)
   ("C-b" . ibuffer)
   ("C-<f3>" . project-search)
@@ -85,7 +90,7 @@
   ;; Don't cycle through other frames, stick to the current one.
   (aw-scope 'frame)
   ;; Don't use numbers to label the windows, but the keys on home row.
-  (aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
+  ;;(aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
   :config
   ;; Set the colour and size of the font used to display the selection
   ;; characters
@@ -163,3 +168,7 @@
          ("M-<down>" . highlight-symbol-next))
   :config
   (highlight-symbol-mode))
+
+(use-package treesit-auto
+  :config
+  (global-treesit-auto-mode))
