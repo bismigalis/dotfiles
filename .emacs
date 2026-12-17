@@ -169,6 +169,6 @@
   :config
   (highlight-symbol-mode))
 
-(use-package treesit-auto
-  :config
-  (global-treesit-auto-mode))
+;; (use-package treesit-auto
+;;   :config
+;;   (global-treesit-auto-mode))
