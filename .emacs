@@ -1,11 +1,49 @@
 ;; -*- lexical-binding: nil; -*-
+
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(custom-enabled-themes '(monokai-alt))
+ '(custom-safe-themes
+   '("9db5fe86764684165c92ad851f1ee2a36eb08ecb66b28497ba7bb7d1bcbc8253"
+     "65057902bcd51d84e0e28036f4759295e08f57b1ba94b9ae10a8d5ffde5f154f"
+     "95b0bc7b8687101335ebbf770828b641f2befdcf6d3c192243a251ce72ab1692"
+     "9b4a32fa8ee3b5997ebf714165d310a2f1290b6ef1902aa48b323239edfc376a"
+     default))
+ '(package-selected-packages
+   '(ace-window ack activities adaptive-wrap avy darkokai-theme dumb-jump
+                highlight-symbol iedit magit monokai-alt-theme
+                monokai-pro-theme monokai-theme multi-term
+                multiple-cursors neotree ronny-theme shrink-whitespace
+                transpose-frame visual-regexp visual-regexp-steroids
+                which-key zoom-window))
+ '(tool-bar-mode nil))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
+
+(put 'dired-find-alternate-file 'disabled nil)
+
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (package-initialize)
 
-(setq use-short-answers t)
-(setq inhibit-startup-screen t)
 (setq-default indent-tabs-mode nil)
+(setq
+ inhibit-startup-screen t
+ use-short-answers t
+ initial-scratch-message nil
+ confirm-kill-processes nil
+ make-backup-files nil
+ auto-save-default nil
+ create-lockfiles nil
+ truncate-string-ellipsis "…"
+ fast-but-imprecise-scrolling t)
 
 (defun duplicate-region-after (beg end add-cr)
   "Insert a newline and duplicate after selection"
@@ -26,40 +64,23 @@
       (dotimes (_ign arg)
  	(duplicate-region-after b e (not mark-active)))
       )))
-
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(modus-vivendi))
- '(package-selected-packages
-   '(ace-window ack activities adaptive-wrap dumb-jump highlight-symbol
-                iedit magit multi-term multiple-cursors neotree
-                shrink-whitespace transpose-frame visual-regexp
-                visual-regexp-steroids which-key zoom-window))
- '(tool-bar-mode nil))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
-(put 'dired-find-alternate-file 'disabled nil)
+;; modes
+(add-to-list 'auto-mode-alist '("\\.wml\\'" . xml-mode))
 
 (use-package emacs
   :bind
   ("<escape>" . keyboard-escape-quit)
-  ("C-f" . isearch-forward)
+  ("C-f" . avy-goto-char-timer)
   ("C-b" . ibuffer)
   ("C-<f3>" . project-search)
   ;([f3] . fileloop-continue)
   ([f12] . project-find-regexp)
   ("C-/" . comment-region)
-  ;;("C-o" . other-window)
   ("C-d" . duplicate-line-or-region)
   ("C-t" . transpose-frame)
-  ("C-x C-d" . dired)
+  ("C-x C-d" . dired-jump)
+  ("C-l" . move-to-window-line-top-bottom)
+  ("M-l" . move-to-window-line-top-bottom)
 
   :custom
   ;; (cua-mode t)
@@ -70,6 +91,11 @@
   ;; parens, the second only highlights the matching paren, the third
   ;; does 'expression when the matching paren is not visible.
   (show-paren-style 'expression))
+
+(use-package dired
+  :custom
+  (dired-listing-switches "-AGhlv --group-directories-first --time-style=long-iso")
+  )
 
 (use-package which-key
   :ensure t
@@ -85,7 +111,6 @@
 (use-package ace-window
   :bind
   ("C-o" . ace-window)
-  ;;("C-O" . ace-delete-window)
   :custom
   ;; Don't cycle through other frames, stick to the current one.
   (aw-scope 'frame)
@@ -104,7 +129,8 @@
   :ensure t
   :bind* (([f1] . neotree-toggle))
   :init
-  (setq neo-smart-open t))
+  (setq neo-smart-open t)
+  (setq neo-window-width 55))
 
 (use-package zoom-window
   :ensure t
